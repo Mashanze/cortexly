@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="description" content="CORTEXLY — Your AI co-founder for business ideas, side hustles, AI prompts, TikTok content & digital products." />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CORTEXLY" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="CORTEXLY — AI Idea Generator" />
+    <meta property="og:description" content="5 AI tools for entrepreneurs: business ideas, side hustles, prompts, TikTok content & digital products." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <title>CORTEXLY</title>
+
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root { height: 100%; }
+      body {
+        background: #080808;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Safe area for iPhone notch */
+      #root {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Register service worker
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").then(reg => {
+            console.log("SW registered:", reg.scope);
+          }).catch(err => console.log("SW error:", err));
+        });
+      }
+      // Proxy endpoint (change to your Vercel URL in production)
+      window.CORTEXLY_API = window.location.hostname === "localhost"
+        ? "https://api.anthropic.com/v1/messages"   // dev: direct
+        : "/api/generate";                           // prod: proxy
+    </script>
+  </body>
+</html>

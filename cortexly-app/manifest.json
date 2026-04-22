@@ -1,0 +1,49 @@
+{
+  "name": "CORTEXLY — AI Idea Generator",
+  "short_name": "CORTEXLY",
+  "description": "Your AI co-founder for business ideas, side hustles, prompts, TikTok content & digital products.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/home.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Business Ideas",
+      "short_name": "Business",
+      "description": "Generate a business idea",
+      "url": "/?tool=business",
+      "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Side Hustles",
+      "short_name": "Side Hustle",
+      "description": "Find a side hustle",
+      "url": "/?tool=sidehustle",
+      "icons": [{ "src": "/icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ]
+}
